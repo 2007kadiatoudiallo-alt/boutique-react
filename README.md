@@ -30,3 +30,14 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+Dans l'Atelier 1, il fallait appeler manuellement afficherPanier() ou afficherCatalogue() à chaque modification de l'interface (au chargement de la page, après un ajout, après un retrait et après un filtrage). Dans l'Atelier 2, on ne les appelle aucune fois : React met à jour l'affichage automatiquement dès que l'état (panier, recherche, categorie) change.
+
+
+Quels fichiers sont identiques dans les deux ateliers ? Pourquoi ?
+
+Les fichiers types.ts, catalogue.ts, outils.ts et panier.ts sont identiques dans les deux ateliers. Ils contiennent uniquement les types, les données du catalogue, le formatage des prix et la logique métier du panier, qui ne dépendent pas de la manière d'afficher l'interface.
+
+Citez un avantage de React que vous avez ressenti, et une difficulté
+Avantage : l'interface se synchronise automatiquement avec l'état, ce qui évite de manipuler le DOM à la main et de risquer des oublis d'affichage.
+Difficulté : bien gérer la remontée d'état entre App et les composants enfants, et respecter le typage strict des props et des callbacks en TypeScript.
